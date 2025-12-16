@@ -1,0 +1,15 @@
+.card {
+  display: flex;
+  flex-direction: column;
+}
+
+/* make images uniform */
+.product-image {
+  height: 160px;
+  object-fit: cover;
+}
+
+/* ensure card fills column height for consistent layout */
+.h-100 {
+  height: 100%;
+}

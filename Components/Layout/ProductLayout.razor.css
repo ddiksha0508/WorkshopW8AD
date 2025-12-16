@@ -1,0 +1,28 @@
+﻿/* Scoped styles for ProductLayout */
+header {
+  background-color: #0d6efd; /* Bootstrap primary */
+  color: #fff;
+  padding: 1rem;
+}
+
+header h1 {
+  margin: 0;
+  font-weight: 600;
+}
+
+main {
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+footer {
+  background-color: #f8f9fa;
+  padding: 0.75rem 0;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* Use :deep() if you need to style children from other components */
+:deep(.nav-link) {
+  color: #fff;
+}

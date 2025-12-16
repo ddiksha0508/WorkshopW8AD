@@ -1,0 +1,59 @@
+﻿@page "/foodmenu"
+@layout ProductLayout
+@using Workshop8.Models
+@using System.Linq
+
+<h2>Food Menu</h2>
+
+<div class="mb-3">
+    <div class="btn-group" role="group" aria-label="sort">
+        <button class="btn btn-outline-primary" @onclick="SortByName">Sort by Name</button>
+        <button class="btn btn-outline-primary" @onclick="SortByPrice">Sort by Price</button>
+        <button class="btn btn-outline-secondary" @onclick="ResetOrder">Reset</button>
+    </div>
+</div>
+
+<div class="row">
+    @foreach (var item in items)
+    {
+        <div class="col-12 col-sm-6 col-md-4 mb-3">
+            <ItemCard Name="@item.Name" Ingredients="@item.Ingredients" Price="@item.Price" />
+        </div>
+    }
+</div>
+
+@code {
+    // original list to allow Reset
+    private readonly List<FoodItem> original = new()
+    {
+        new FoodItem { Name = "Margherita Pizza", Ingredients = "Tomato, Mozzarella, Basil", Price = 8.99m },
+        new FoodItem { Name = "Chicken Caesar Salad", Ingredients = "Chicken, Lettuce, Parmesan, Croutons", Price = 7.50m },
+        new FoodItem { Name = "Veggie Burger", Ingredients = "Black bean patty, Lettuce, Tomato", Price = 6.75m },
+        new FoodItem { Name = "Spaghetti Bolognese", Ingredients = "Pasta, Beef Ragu", Price = 9.25m },
+        new FoodItem { Name = "Chocolate Brownie", Ingredients = "Chocolate, Butter, Sugar", Price = 3.50m }
+    };
+
+    // working list bound to UI
+    private List<FoodItem> items = new();
+
+    protected override void OnInitialized()
+    {
+        // start with original order
+        items = original.ToList();
+    }
+
+    private void SortByName()
+    {
+        items = items.OrderBy(i => i.Name, StringComparer.OrdinalIgnoreCase).ToList();
+    }
+
+    private void SortByPrice()
+    {
+        items = items.OrderBy(i => i.Price).ToList();
+    }
+
+    private void ResetOrder()
+    {
+        items = original.ToList();
+    }
+}

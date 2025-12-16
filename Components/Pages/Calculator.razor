@@ -1,0 +1,101 @@
+﻿@page "/calculator"
+@layout ProductLayout
+
+<h2>Calculator</h2>
+
+<div class="card p-3" style="max-width:460px;">
+  <div class="mb-3">
+    <label class="form-label">Operand A</label>
+    <InputNumber TValue="decimal?" class="form-control" @bind-Value="A" />
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Operand B</label>
+    <InputNumber TValue="decimal?" class="form-control" @bind-Value="B" />
+  </div>
+
+  <div class="btn-group mb-3" role="group" aria-label="operations">
+    <button class="btn btn-primary" @onclick="Add">+</button>
+    <button class="btn btn-primary" @onclick="Subtract">-</button>
+    <button class="btn btn-primary" @onclick="Multiply">×</button>
+    <button class="btn btn-primary" @onclick="Divide">÷</button>
+    <button class="btn btn-outline-secondary" @onclick="Clear">Clear</button>
+  </div>
+
+  <div>
+    <strong>Operation:</strong> @Operation
+  </div>
+  <div class="mt-2">
+    <strong>Result:</strong> @(ResultText)
+  </div>
+</div>
+
+@code {
+    private decimal? A { get; set; }
+    private decimal? B { get; set; }
+    private decimal? Result { get; set; }
+    private string Operation { get; set; } = string.Empty;
+
+    private string ResultText =>
+        Result.HasValue ? Result.Value.ToString("G") : "—";
+
+    private void Add()
+    {
+        if (TryCompute((x, y) => x + y, "+")) return;
+        Operation = "+";
+    }
+
+    private void Subtract()
+    {
+        if (TryCompute((x, y) => x - y, "-")) return;
+        Operation = "-";
+    }
+
+    private void Multiply()
+    {
+        if (TryCompute((x, y) => x * y, "×")) return;
+        Operation = "×";
+    }
+
+    private void Divide()
+    {
+        if (!A.HasValue || !B.HasValue)
+        {
+            Result = null;
+            Operation = "÷";
+            return;
+        }
+
+        if (B.Value == 0)
+        {
+            Result = null;
+            Operation = "÷ (division by zero)";
+            return;
+        }
+
+        Result = A.Value / B.Value;
+        Operation = "÷";
+    }
+
+    private bool TryCompute(Func<decimal, decimal, decimal> op, string opName)
+    {
+        if (!A.HasValue || !B.HasValue)
+        {
+            Result = null;
+            Operation = opName + " (missing operand)";
+            return false;
+        }
+
+        Result = op(A.Value, B.Value);
+        Operation = opName;
+        return true;
+    }
+
+    private void Clear()
+    {
+        A = null;
+        B = null;
+        Result = null;
+        Operation = string.Empty;
+    }
+}

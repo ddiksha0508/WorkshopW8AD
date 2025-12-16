@@ -1,0 +1,38 @@
+﻿@using Workshop8.Models
+@inherits Microsoft.AspNetCore.Components.ComponentBase
+
+<h3>ProductCard</h3>
+
+@if (Product is null)
+{
+    <div class="card">
+        <div class="card-body">No product</div>
+    </div>
+}
+else
+{
+    <div class="card h-100">
+        <img src="@Product.ImageUrl" class="card-img-top product-image" alt="@Product.Name" />
+        <div class="card-body d-flex flex-column">
+            <h5 class="card-title">@Product.Name</h5>
+            <p class="card-text mb-1">@Product.Price.ToString("C")</p>
+            <div class="mt-auto d-flex justify-content-between align-items-center">
+                <small class="text-muted">@Product.Likes @((Product.Likes == 1) ? "like" : "likes")</small>
+                <button class="btn btn-sm btn-outline-primary" @onclick="Like">Like</button>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter]
+    public Product? Product { get; set; }
+
+    private void Like()
+    {
+        if (Product is not null)
+        {
+            Product.Likes++;
+        }
+    }
+}
